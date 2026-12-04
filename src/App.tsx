@@ -9,6 +9,7 @@ import { TeamSection } from './components/TeamSection';
 const TRACKED_SECTIONS: NavId[] = [
   'home',
   'about',
+  
   'features',
   'safety',
   'mechanics',
@@ -72,17 +73,19 @@ export function App() {
   return (
     <div className="min-h-screen overflow-x-clip bg-[#FAF9F0]">
       <Navbar activeId={activeNav} onSelectSection={handleSelectSection} />
-      <div id="home" className="scroll-mt-24">
-        <HandPhoneShowcase />
-      </div>
-      <div id="about" className="scroll-mt-24">
-        <ImpactStatsSection />
-        <PromiseSection />
-        <TeamSection />
-      </div>
-      <div id="features" className="scroll-mt-24">
-        <FeaturesSection />
-      </div>
+      <main>
+        <div id="home" className="scroll-mt-24">
+          <HandPhoneShowcase />
+        </div>
+        <div id="about" className="scroll-mt-24">
+          <ImpactStatsSection />
+          <PromiseSection />
+          <TeamSection />
+        </div>
+        <div id="features" className="scroll-mt-24">
+          <FeaturesSection />
+        </div>
+      </main>
     </div>
   );
 }
