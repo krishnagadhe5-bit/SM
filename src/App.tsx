@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react';
+import { ContactSection } from './components/ContactSection';
 import { FeaturesSection } from './components/FeaturesSection';
+import { Footer } from './components/Footer';
 import { HandPhoneShowcase } from './components/HandPhoneShowcase';
 import { ImpactStatsSection } from './components/ImpactStatsSection';
+import { MechanicsSection } from './components/MechanicsSection';
 import { Navbar, type NavId } from './components/Navbar';
 import { PromiseSection } from './components/PromiseSection';
+import { SafetySection } from './components/SafetySection';
 import { TeamSection } from './components/TeamSection';
 
 const TRACKED_SECTIONS: NavId[] = [
   'home',
   'about',
-  
+
   'features',
   'safety',
   'mechanics',
@@ -73,7 +77,7 @@ export function App() {
   return (
     <div className="min-h-screen overflow-x-clip bg-[#FAF9F0]">
       <Navbar activeId={activeNav} onSelectSection={handleSelectSection} />
-      <main>
+      <main className="pt-[60px]">
         <div id="home" className="scroll-mt-24">
           <HandPhoneShowcase />
         </div>
@@ -85,7 +89,17 @@ export function App() {
         <div id="features" className="scroll-mt-24">
           <FeaturesSection />
         </div>
+        <div id="safety" className="scroll-mt-24">
+          <SafetySection />
+        </div>
+        <div id="mechanics" className="scroll-mt-24">
+          <MechanicsSection />
+        </div>
+        <div id="contact" className="scroll-mt-24">
+          <ContactSection />
+        </div>
       </main>
+      <Footer onSelectSection={handleSelectSection} />
     </div>
   );
 }

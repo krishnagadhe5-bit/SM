@@ -48,7 +48,7 @@ export function Navbar({ activeId, onSelectSection }: NavbarProps) {
 
   useEffect(() => {
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 12);
+      setIsScrolled(window.scrollY > 16);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -56,13 +56,21 @@ export function Navbar({ activeId, onSelectSection }: NavbarProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full px-4 pt-4 pb-2 transition-all duration-300 sm:px-8 lg:px-12">
-      <div className="mx-auto w-full max-w-[1440px]">
+    <header
+      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isScrolled ? 'px-3 pt-3 sm:px-6' : 'px-0 pt-0'
+      }`}
+    >
+      <div
+        className={`mx-auto w-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isScrolled ? 'max-w-[1120px]' : 'max-w-[2560px]'
+        }`}
+      >
         <div
-          className={`flex items-center justify-between gap-4 rounded-full bg-gradient-to-r from-[#0E2238] via-[#102C49] to-[#0C467A] px-4 py-2.5 text-white ring-1 ring-[#0C66B0]/30 transition-all duration-300 ${
+          className={`flex items-center justify-between gap-4 bg-gradient-to-r from-[#0E2238] via-[#102C49] to-[#0C467A] text-white transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isScrolled
-              ? 'shadow-[0_18px_40px_rgba(16,34,54,0.34)] backdrop-blur-md'
-              : 'shadow-[0_12px_32px_rgba(16,34,54,0.22)]'
+              ? 'rounded-2xl px-4 py-2 shadow-[0_18px_44px_rgba(16,34,54,0.34)] ring-1 ring-[#0C66B0]/40 backdrop-blur-md'
+              : 'rounded-none px-4 py-3 shadow-sm sm:px-8 lg:px-12'
           }`}
         >
           {/* Left: Brand Logo + SaarthiMitra */}
