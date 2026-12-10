@@ -1,31 +1,28 @@
-import { useEffect, useState } from 'react';
-import { ContactSection } from './components/ContactSection';
-import { FeaturesSection } from './components/FeaturesSection';
-import { Footer } from './components/Footer';
+import { useEffect, useRef, useState } from 'react';
 import { HandPhoneShowcase } from './components/HandPhoneShowcase';
 import { ImpactStatsSection } from './components/ImpactStatsSection';
-import { MechanicsSection } from './components/MechanicsSection';
 import { Navbar, type NavId } from './components/Navbar';
-import { PromiseSection } from './components/PromiseSection';
-import { SafetySection } from './components/SafetySection';
-import { TeamSection } from './components/TeamSection';
+import { SolutionsSection } from './components/SolutionsSection';
+import { TechnologySection } from './components/TechnologySection';
 
 const TRACKED_SECTIONS: NavId[] = [
   'home',
+  'solutions',
+  'technology',
   'about',
-
-  'features',
-  'safety',
-  'mechanics',
   'contact',
 ];
 
 export function App() {
   const [activeNav, setActiveNav] = useState<NavId>('home');
+  const lockTimerRef = useRef<number | null>(null);
+  const isManualScrollRef = useRef(false);
 
   useEffect(() => {
     const updateActiveSection = () => {
-      const triggerLine = window.innerHeight * 0.42;
+      if (isManualScrollRef.current) return;
+
+      const triggerLine = window.innerHeight * 0.55;
       let current: NavId = 'home';
 
       for (const sectionId of TRACKED_SECTIONS) {
@@ -37,10 +34,9 @@ export function App() {
         }
       }
 
-      // If scrolled near the bottom of the page, activate the last visible section
       if (
         window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 24
+        document.documentElement.scrollHeight - 40
       ) {
         for (let i = TRACKED_SECTIONS.length - 1; i >= 0; i--) {
           if (document.getElementById(TRACKED_SECTIONS[i])) {
@@ -59,11 +55,22 @@ export function App() {
     return () => {
       window.removeEventListener('scroll', updateActiveSection);
       window.removeEventListener('resize', updateActiveSection);
+      if (lockTimerRef.current !== null) {
+        window.clearTimeout(lockTimerRef.current);
+      }
     };
   }, []);
 
   const handleSelectSection = (id: NavId) => {
     setActiveNav(id);
+    isManualScrollRef.current = true;
+    if (lockTimerRef.current !== null) {
+      window.clearTimeout(lockTimerRef.current);
+    }
+    lockTimerRef.current = window.setTimeout(() => {
+      isManualScrollRef.current = false;
+    }, 750);
+
     if (id === 'home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -80,26 +87,15 @@ export function App() {
       <main className="pt-[60px]">
         <div id="home" className="scroll-mt-24">
           <HandPhoneShowcase />
-        </div>
-        <div id="about" className="scroll-mt-24">
           <ImpactStatsSection />
-          <PromiseSection />
-          <TeamSection />
         </div>
-        <div id="features" className="scroll-mt-24">
-          <FeaturesSection />
+        <div id="solutions" className="scroll-mt-24">
+          <SolutionsSection />
         </div>
-        <div id="safety" className="scroll-mt-24">
-          <SafetySection />
-        </div>
-        <div id="mechanics" className="scroll-mt-24">
-          <MechanicsSection />
-        </div>
-        <div id="contact" className="scroll-mt-24">
-          <ContactSection />
+        <div id="technology" className="scroll-mt-24">
+          <TechnologySection />
         </div>
       </main>
-      <Footer onSelectSection={handleSelectSection} />
     </div>
   );
 }

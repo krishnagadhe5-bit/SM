@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import {
   ChevronDown,
+  Cpu,
   Download,
   Home,
   Info,
   Layers,
   Menu,
   MessageSquare,
-  ShieldCheck,
-  Wrench,
   X,
 } from 'lucide-react';
 import logoUrl from '../assets/sarthimitra-logo.png';
@@ -17,8 +16,8 @@ export type NavId =
   | 'home'
   | 'about'
   | 'features'
-  | 'safety'
-  | 'mechanics'
+  | 'solutions'
+  | 'technology'
   | 'contact';
 
 interface NavbarProps {
@@ -35,10 +34,9 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', icon: Home, hasDropdown: true },
-  { id: 'about', label: 'About', icon: Info, hasDropdown: true },
-  { id: 'features', label: 'Features', icon: Layers, hasDropdown: true },
-  { id: 'safety', label: 'Safety', icon: ShieldCheck, hasDropdown: true },
-  { id: 'mechanics', label: 'For Mechanics', icon: Wrench, hasDropdown: true },
+  { id: 'solutions', label: 'Solutions', icon: Layers, hasDropdown: true },
+  { id: 'technology', label: 'Technology', icon: Cpu, hasDropdown: true },
+  { id: 'about', label: 'About Us', icon: Info, hasDropdown: true },
   { id: 'contact', label: 'Contact', icon: MessageSquare, hasDropdown: false },
 ];
 
@@ -63,7 +61,7 @@ export function Navbar({ activeId, onSelectSection }: NavbarProps) {
     >
       <div
         className={`mx-auto w-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isScrolled ? 'max-w-[1120px]' : 'max-w-[2560px]'
+          isScrolled ? 'max-w-[1200px]' : 'max-w-[2560px]'
         }`}
       >
         <div
@@ -95,7 +93,7 @@ export function Navbar({ activeId, onSelectSection }: NavbarProps) {
           {/* Center: Navigation Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-1 lg:flex"
+            className="hidden items-center gap-0.5 lg:flex xl:gap-1"
           >
             {NAV_ITEMS.map(({ id, label, icon: Icon, hasDropdown }) => {
               const isActive = activeId === id;
@@ -104,7 +102,7 @@ export function Navbar({ activeId, onSelectSection }: NavbarProps) {
                   key={id}
                   type="button"
                   onClick={() => onSelectSection(id)}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] transition ${
+                  className={`inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 py-1.5 text-xs transition xl:gap-1.5 xl:px-3 xl:text-[13px] ${
                     isActive
                       ? 'bg-[#EAF3FF] font-semibold text-[#0C66B0] shadow-xs'
                       : 'font-medium text-[#DCE9F7] hover:bg-white/10 hover:text-white'
