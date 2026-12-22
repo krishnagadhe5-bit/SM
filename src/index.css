@@ -1,18 +1,77 @@
 @import "tailwindcss";
 
+:root {
+  --primary-blue: #0E6DAA;
+  --primary-orange: #FC8E31;
+  --dark-blue: #084B78;
+  --text-primary: #303838;
+  --text-secondary: #52616B;
+  --background-white: #FFFFFF;
+  --background-blue: #F0F8FF;
+  --background-orange: #FFF5EB;
+  --border-light: #E4EDF3;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-primary);
   }
 
   html,
   body {
     background-color: #faf9f0;
   }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@keyframes route-dash-flow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pin-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-route-flow {
+  animation: route-dash-flow 1.8s linear infinite;
+}
+
+.animate-pin-pulse {
+  animation: pin-pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-route-flow,
+  .animate-pin-pulse {
+    animation: none;
   }
 }

@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import { AboutUsPage } from './components/about/AboutUsPage';
+import { Footer } from './components/Footer';
 import { HandPhoneShowcase } from './components/HandPhoneShowcase';
 import { ImpactStatsSection } from './components/ImpactStatsSection';
 import { Navbar, type NavId } from './components/Navbar';
 import { SolutionsSection } from './components/SolutionsSection';
 import { TechnologySection } from './components/TechnologySection';
+import { ABOUT_SEO } from './data/aboutData';
 
 const TRACKED_SECTIONS: NavId[] = [
   'home',
@@ -13,12 +16,54 @@ const TRACKED_SECTIONS: NavId[] = [
   'contact',
 ];
 
+const DEFAULT_SEO = {
+  title: 'SaarthiMitra — 24/7 Roadside Assistance, Highway SOS & Mechanic Help',
+  description:
+    'SaarthiMitra provides 24/7 roadside assistance, instant highway SOS, verified mechanic locator, mobile tyre puncture repair, and towing help across India.',
+};
+
+function isAboutRoute(pathname: string): boolean {
+  return pathname.replace(/\/+$/, '') === '/about-us';
+}
+
 export function App() {
-  const [activeNav, setActiveNav] = useState<NavId>('home');
+  const [standaloneAbout, setStandaloneAbout] = useState<boolean>(() =>
+    isAboutRoute(window.location.pathname),
+  );
+  const [activeNav, setActiveNav] = useState<NavId>(() =>
+    isAboutRoute(window.location.pathname) ? 'about' : 'home',
+  );
   const lockTimerRef = useRef<number | null>(null);
   const isManualScrollRef = useRef(false);
 
   useEffect(() => {
+    const onPopState = () => {
+      const aboutOnly = isAboutRoute(window.location.pathname);
+      setStandaloneAbout(aboutOnly);
+      setActiveNav(aboutOnly ? 'about' : 'home');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Update SEO title and meta description dynamically for About Us
+  useEffect(() => {
+    const isAboutActive =
+      standaloneAbout || activeNav === 'about' || activeNav === 'contact';
+    document.title = isAboutActive ? ABOUT_SEO.title : DEFAULT_SEO.title;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        isAboutActive ? ABOUT_SEO.description : DEFAULT_SEO.description,
+      );
+    }
+  }, [standaloneAbout, activeNav]);
+
+  useEffect(() => {
+    if (standaloneAbout) return;
+
     const updateActiveSection = () => {
       if (isManualScrollRef.current) return;
 
@@ -59,7 +104,18 @@ export function App() {
         window.clearTimeout(lockTimerRef.current);
       }
     };
-  }, []);
+  }, [standaloneAbout]);
+
+  const scrollToElement = (id: NavId | 'how-it-works' | 'our-vision') => {
+    if (id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const handleSelectSection = (id: NavId) => {
     setActiveNav(id);
@@ -71,31 +127,61 @@ export function App() {
       isManualScrollRef.current = false;
     }, 750);
 
-    if (id === 'home') {
+    if (standaloneAbout && (id === 'home' || id === 'solutions' || id === 'technology')) {
+      window.history.pushState({}, '', '/');
+      setStandaloneAbout(false);
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          scrollToElement(id);
+        });
+      });
+      return;
+    }
+
+    if (standaloneAbout && id === 'about') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    scrollToElement(id);
+  };
+
+  const handleCtaAction = (action: 'driver' | 'mechanic' | 'partner') => {
+    if (action === 'driver') {
+      handleSelectSection('solutions');
+      return;
     }
+    if (action === 'mechanic') {
+      handleSelectSection('technology');
+      return;
+    }
+    window.location.href =
+      'mailto:support@saarthimitra.in?subject=Partnership%20Inquiry%20-%20SaarthiMitra';
   };
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#FAF9F0]">
       <Navbar activeId={activeNav} onSelectSection={handleSelectSection} />
       <main className="pt-[60px]">
-        <div id="home" className="scroll-mt-24">
-          <HandPhoneShowcase />
-          <ImpactStatsSection />
-        </div>
-        <div id="solutions" className="scroll-mt-24">
-          <SolutionsSection />
-        </div>
-        <div id="technology" className="scroll-mt-24">
-          <TechnologySection />
+        {!standaloneAbout && (
+          <>
+            <div id="home" className="scroll-mt-24">
+              <HandPhoneShowcase />
+              <ImpactStatsSection />
+            </div>
+            <div id="solutions" className="scroll-mt-24">
+              <SolutionsSection />
+            </div>
+            <div id="technology" className="scroll-mt-24">
+              <TechnologySection />
+            </div>
+          </>
+        )}
+        <div id="about" className="scroll-mt-[60px]">
+          <AboutUsPage onSelectCtaAction={handleCtaAction} />
         </div>
       </main>
+      <Footer onSelectSection={handleSelectSection} />
     </div>
   );
 }
