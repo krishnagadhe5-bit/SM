@@ -362,7 +362,7 @@ export const FOUNDERS_DATA: {
       designation: 'CTO',
       accent: 'orange',
       portraitUrl: krushnaPortrait,
-      portraitClassName: 'object-cover object-top',
+      portraitClassName: 'object-contain object-bottom',
       isComplete: true,
     },
     {
@@ -389,7 +389,7 @@ export const FOUNDERS_DATA: {
       designation: 'CMO',
       accent: 'blue',
       portraitUrl: vaishnavPortrait,
-      portraitClassName: 'object-contain object-bottom scale-[1.18] origin-bottom',
+      portraitClassName: 'object-contain object-bottom scale-[1.22] origin-bottom',
       isComplete: true,
     },
   ],

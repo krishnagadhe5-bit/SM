@@ -48,7 +48,12 @@ export function AboutFounders() {
             const isOrange = member.accent === 'orange';
 
             return (
-              <RevealOnScroll key={member.id} direction="up" delayMs={idx * 65}>
+              <RevealOnScroll
+                key={member.id}
+                direction="up"
+                delayMs={idx * 65}
+                className="h-full"
+              >
                 <button
                   type="button"
                   onClick={() => setActiveId(member.id)}
@@ -106,7 +111,7 @@ export function AboutFounders() {
                   </div>
 
                   {/* Name & Designation */}
-                  <div className="px-1 pt-4 pb-2">
+                  <div className="flex min-h-[72px] flex-1 flex-col justify-center px-1 pt-4 pb-2">
                     <h3 className="font-heading text-[15px] leading-snug font-bold text-[#303838] sm:text-base">
                       {member.name}
                     </h3>
