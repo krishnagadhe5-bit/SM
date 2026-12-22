@@ -371,7 +371,7 @@ export const FOUNDERS_DATA: {
       designation: 'CBO',
       accent: 'blue',
       portraitUrl: aniketPortrait,
-      portraitClassName: 'object-contain object-bottom scale-[1.06] origin-bottom',
+      portraitClassName: 'object-contain object-bottom',
       isComplete: true,
     },
     {
@@ -380,7 +380,7 @@ export const FOUNDERS_DATA: {
       designation: 'CAIO',
       accent: 'orange',
       portraitUrl: sohamPortrait,
-      portraitClassName: 'object-contain object-bottom scale-[1.28] origin-bottom',
+      portraitClassName: 'object-contain object-bottom scale-[1.24] origin-bottom',
       isComplete: true,
     },
     {
@@ -389,7 +389,7 @@ export const FOUNDERS_DATA: {
       designation: 'CMO',
       accent: 'blue',
       portraitUrl: vaishnavPortrait,
-      portraitClassName: 'object-contain object-bottom scale-[1.22] origin-bottom',
+      portraitClassName: 'object-contain object-bottom',
       isComplete: true,
     },
   ],
